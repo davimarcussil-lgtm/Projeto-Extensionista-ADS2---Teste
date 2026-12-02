@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensagens / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+  <script src="../js/sessao.js"></script>
+</head>
+<body data-pagina="mensagens">
+<div class="app">
+  <header class="nav" id="nav"></header>
+  <main class="centro">
+    <div class="msgs" id="msgs">
+      <section class="msgs-lista">
+        <div class="topo-pagina"><div class="topo-titulo"><h1>Mensagens</h1></div></div>
+        <div id="conversas"></div>
+      </section>
+      <section class="thread" id="thread"></section>
+    </div>
+  </main>
+  <aside class="lateral" id="lateral"></aside>
+</div>
+<script src="../js/comum.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const RESP = ["Combinado! Te espero no ponto de encontro 👍", "Pode ser sim, me confirma o horário?", "Beleza! Qualquer mudança eu te aviso por aqui.", "Posso passar uns 10 minutos antes, tudo bem?", "Fechado ✅ Até lá!"];
+  const RAPIDAS = ["Ainda tem vaga?", "Qual o ponto de encontro?", "Posso ir com você?", "Combinado! ✅"];
+  let ativa = new URLSearchParams(location.search).get("com");
+  if (ativa && !estado.chats.find(c => c.com === ativa)) { estado.chats.unshift({ com: ativa, msgs: [] }); salvar(); }
+
+  const chat = () => estado.chats.find(c => c.com === ativa);
+  const ult = (c) => c.msgs.length ? c.msgs[c.msgs.length - 1] : null;
+
+  function renderLista() {
+    const cs = [...estado.chats].sort((a, b) => (ult(b)?.ts || Date.now()) - (ult(a)?.ts || Date.now()));
+    $("conversas").innerHTML = cs.length ? cs.map(c => {
+      const u = ult(c);
+      return `<button class="conversa ${c.com === ativa ? "ativo" : ""}" data-com="${escapar(c.com)}"><div class="avatar alt">${iniciais(c.com)}</div>
+        <div><strong>${escapar(c.com)}</strong><span class="ult">${u ? (u.eu ? "Você: " : "") + escapar(u.t) : "Nova conversa"}</span></div>${u ? `<span class="muted" style="font-size:12px">${hora(u.ts)}</span>` : ""}</button>`;
+    }).join("") : `<div class="vazio"><h2>Sem conversas</h2><p>Toque no envelope de uma carona para falar com o motorista.</p></div>`;
+  }
+  function renderThread() {
+    const c = chat(), t = $("thread");
+    $("msgs").classList.toggle("com-chat", !!c);
+    if (!c) { t.innerHTML = `<div class="thread-vazio"><h2>Selecione uma mensagem</h2><p>Escolha uma conversa para combinar sua carona.</p></div>`; return; }
+    t.innerHTML = `<div class="topo-pagina"><div class="topo-titulo"><button class="voltar voltar-chat" id="voltarChat" aria-label="Voltar">${I("back")}</button>
+      <div class="avatar alt av-sm">${iniciais(c.com)}</div><h1>${escapar(c.com)}</h1></div></div>
+      <div class="thread-corpo" id="corpo">${c.msgs.length ? c.msgs.map(m => `<div class="bolha ${m.eu ? "eu" : ""}">${escapar(m.t)}<time>${hora(m.ts)}</time></div>`).join("") : `<p class="thread-vazio">Diga olá e combine ponto de encontro e horário.</p>`}</div>
+      <div class="rapidas">${RAPIDAS.map(r => `<button type="button" data-r="${escapar(r)}">${escapar(r)}</button>`).join("")}</div>
+      <form class="enviar" id="formMsg"><input type="text" id="txtMsg" placeholder="Iniciar uma mensagem" maxlength="300" autocomplete="off" aria-label="Mensagem"><button class="pill" aria-label="Enviar">${I("send", 18)}</button></form>`;
+    $("corpo").scrollTop = 1e9;
+    $("voltarChat").onclick = () => { ativa = null; history.replaceState(null, "", "mensagens.html"); render(); };
+    $("formMsg").onsubmit = (e) => { e.preventDefault(); enviar($("txtMsg").value); };
+    t.querySelectorAll("[data-r]").forEach(b => b.onclick = () => enviar(b.dataset.r));
+  }
+  function enviar(txt) {
+    txt = txt.trim(); if (!txt) return;
+    const c = chat(), com = c.com;
+    c.msgs.push({ t: txt, ts: Date.now(), eu: true }); salvar(); render();
+    $("txtMsg")?.focus();
+    setTimeout(() => {
+      const alvo = estado.chats.find(x => x.com === com);
+      alvo.msgs.push({ t: RESP[Math.floor(Math.random() * RESP.length)], ts: Date.now() }); salvar(); render();
+    }, 1400);
+  }
+  function render() { renderLista(); renderThread(); }
+  $("conversas").onclick = (e) => { const b = e.target.closest("[data-com]"); if (b) { ativa = b.dataset.com; render(); } };
+  $("campoBusca").addEventListener("keydown", e => { if (e.key === "Enter") irParaBusca(e.target.value.trim()); });
+  render();
+});
+</script>
+<script src="../js/cookies.js"></script>
+</body>
+</html>

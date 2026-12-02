@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacidade / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+  <link rel="stylesheet" href="../css/privacidade.css">
+  <script src="../js/sessao.js" data-publico></script>
+  <script src="../js/privacidade.js"></script>
+</head>
+<body class="pv-body" data-lgpd-sem-rodape>
+<header class="pv-topo">
+  <a class="pill pill-sec" id="pvVoltar" href="bemvindo.html">← Voltar</a>
+  <img src="../img/logo.png" alt="">
+</header>
+
+<main class="pv-doc">
+  <h1>Política de privacidade</h1>
+  <p class="muted">Versão 1 · atualizada em 30/11/2026 · conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</p>
+
+  <h2>1. Quem somos</h2>
+  <p>O UniCarona CCI conecta alunos e professores da Faculdade CCI que querem dividir trajetos. O controlador dos dados é a Faculdade CCI. Contato do encarregado de dados (DPO): <strong>[preencher: e-mail do encarregado]</strong>.</p>
+
+  <h2>2. Quais dados tratamos</h2>
+  <ul>
+    <li><strong>Cadastro:</strong> tipo (aluno ou professor), nome, e-mail, CPF, telefone, curso, gênero e senha. A senha é guardada como hash, nunca em texto puro.</li>
+    <li><strong>Uso do site:</strong> caronas e pedidos publicados, comentários, curtidas, itens salvos, mensagens, notificações, perfil e tema escolhido.</li>
+    <li><strong>Sessão:</strong> e-mail e nome da conta conectada, para manter você logado.</li>
+    <li><strong>Sua escolha de cookies:</strong> para não repetir o aviso a cada visita.</li>
+  </ul>
+
+  <h2>3. Onde os dados ficam</h2>
+  <p>Nesta versão, todos os dados ficam no armazenamento local do seu navegador (localStorage e sessionStorage), neste dispositivo. O site não envia esses dados a um servidor próprio. Quem usa o mesmo navegador e o mesmo perfil de sistema pode ter acesso a eles, por isso evite manter a conta conectada em computadores compartilhados.</p>
+  <div class="pv-tabela"><table>
+    <thead><tr><th>Chave</th><th>Para que serve</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr><td><code>unicarona_contas</code></td><td>Contas cadastradas neste navegador</td><td>Essencial</td></tr>
+      <tr><td><code>unicarona_sessao</code></td><td>Mantém você conectado (localStorage com “Manter conectado”, senão sessionStorage)</td><td>Essencial</td></tr>
+      <tr><td><code>unicarona_v3</code></td><td>Caronas, mensagens, notificações, perfil e tema</td><td>Essencial</td></tr>
+      <tr><td><code>unicarona_consentimento</code></td><td>Sua escolha neste aviso de privacidade</td><td>Essencial</td></tr>
+      <tr><td>Estatísticas</td><td>Nenhuma ferramenta ativa hoje. Se for adicionada, só funcionará com o seu consentimento</td><td>Opcional</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>4. Para que usamos e em que base legal</h2>
+  <ul>
+    <li><strong>Criar sua conta, autenticar e permitir o uso do serviço</strong> (publicar, solicitar e combinar caronas): execução do serviço que você pediu (art. 7º, V).</li>
+    <li><strong>CPF e vínculo com a faculdade:</strong> confirmar que a pessoa é da comunidade CCI e reduzir contas duplicadas ou falsas, em benefício da segurança de todos (art. 7º, IX).</li>
+    <li><strong>Recursos opcionais, como estatísticas:</strong> somente com o seu consentimento (art. 7º, I), que você pode revogar a qualquer momento.</li>
+  </ul>
+
+  <h2>5. Compartilhamento</h2>
+  <p>Não vendemos nem compartilhamos seus dados. O site carrega a fonte Inter do Google Fonts, e por isso o seu navegador se conecta aos servidores do Google ao abrir as páginas, o que inclui o seu endereço IP. Nenhum dado do seu cadastro é enviado nessa conexão.</p>
+
+  <h2>6. Seus direitos</h2>
+  <p>Pelo art. 18 da LGPD você pode pedir confirmação de tratamento, acesso, correção, anonimização, portabilidade, eliminação, informação sobre compartilhamento e revogação do consentimento. Neste dispositivo você já pode exercer vários deles pelos botões abaixo. Para os demais, fale com o encarregado.</p>
+  <div class="pv-acoes">
+    <button type="button" class="pill" id="pvExportar">Baixar meus dados</button>
+    <button type="button" class="pill pill-sec" id="pvPreferencias" data-lgpd="abrir">Preferências de cookies</button>
+    <button type="button" class="pill pill-sec" id="pvExcluirConta">Excluir minha conta</button>
+    <button type="button" class="pill pill-sec" id="pvApagarTudo">Apagar todos os dados do site</button>
+  </div>
+  <p class="pv-status muted" id="pvStatus" role="status"></p>
+
+  <h2>7. Segurança e retenção</h2>
+  <p>As senhas são convertidas em hash antes de serem guardadas. Os dados permanecem no navegador até você excluir a conta, apagar os dados do site ou limpar o armazenamento do navegador.</p>
+
+  <h2>8. Menores de idade</h2>
+  <p>O UniCarona é voltado a alunos e professores da faculdade. Se você tem menos de 18 anos, use o serviço com ciência e consentimento de um responsável legal, como prevê o art. 14 da LGPD.</p>
+
+  <h2>9. Mudanças nesta política</h2>
+  <p>Quando esta política mudar de forma relevante, o aviso de privacidade volta a ser exibido para que você escolha novamente.</p>
+</main>
+<script src="../js/cookies.js"></script>
+</body>
+</html>

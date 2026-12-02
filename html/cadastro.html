@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+</head>
+<body class="auth-body">
+<main class="auth-main">
+  <section class="auth-card">
+    <div class="auth-faixa"></div>
+    <form class="auth-corpo" id="formCadastro" novalidate>
+      <div class="auth-topo">
+        <img src="../img/logo.png" alt="">
+        <div><h1>Criar conta</h1><p>Leva menos de um minuto.</p></div>
+      </div>
+      <div class="alerta oculto" id="alerta" role="alert"></div>
+
+      <fieldset class="campo" id="c-tipo"><legend>Você é</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="tipo" value="aluno"><span>Aluno</span></label>
+          <label><input type="radio" name="tipo" value="professor"><span>Professor</span></label>
+        </div><span class="msg-erro"></span></fieldset>
+
+      <label class="campo" id="c-nome"><span>Nome completo</span>
+        <input type="text" id="nome" autocomplete="name" maxlength="80" required><span class="msg-erro"></span></label>
+
+      <label class="campo" id="c-email"><span>E-mail institucional</span>
+        <input type="email" id="email" autocomplete="email" placeholder="nome@cci.edu.br" required><span class="msg-erro"></span></label>
+
+      <div class="grade">
+        <label class="campo" id="c-cpf"><span>CPF</span>
+          <input type="text" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" autocomplete="off" required><span class="msg-erro"></span></label>
+        <label class="campo" id="c-tel"><span>Telefone</span>
+          <input type="tel" id="tel" inputmode="numeric" placeholder="(61) 99999-9999" maxlength="15" autocomplete="tel" required><span class="msg-erro"></span></label>
+      </div>
+
+      <label class="campo" id="c-curso"><span>Curso da faculdade</span>
+        <select id="curso" required>
+          <option value="">Selecione seu curso</option>
+          <option>Administração</option>
+          <option>Análise e Desenvolvimento de Sistemas</option>
+          <option>Ciências Contábeis</option>
+          <option>Direito</option>
+          <option>Engenharia Civil</option>
+          <option>Pedagogia</option>
+          <option>Psicologia</option>
+          <option>Sistemas de Informação</option>
+          <option>Outro</option>
+        </select><span class="msg-erro"></span></label>
+
+      <fieldset class="campo" id="c-genero"><legend>Gênero</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="genero" value="masculino"><span>Masculino</span></label>
+          <label><input type="radio" name="genero" value="feminino"><span>Feminino</span></label>
+          <label><input type="radio" name="genero" value="outro"><span>Outro</span></label>
+        </div><span class="msg-erro"></span></fieldset>
+
+      <div class="grade">
+        <label class="campo" id="c-senha"><span>Senha</span>
+          <span class="senha-wrap"><input type="password" id="senha" autocomplete="new-password" minlength="8" required><button type="button" id="verSenha" aria-pressed="false">Mostrar</button></span>
+          <span class="forca" id="forca" data-n="0"><i></i><i></i><i></i><i></i></span>
+          <span class="dica forca-txt" id="forcaTxt">Mínimo de 8 caracteres</span>
+          <span class="msg-erro"></span></label>
+        <label class="campo" id="c-senha2"><span>Confirmar senha</span>
+          <span class="senha-wrap"><input type="password" id="senha2" autocomplete="new-password" required><button type="button" id="verSenha2" aria-pressed="false">Mostrar</button></span>
+          <span class="msg-erro"></span></label>
+      </div>
+
+      <button class="pill btn-lg" type="submit" id="btnCriar">Criar conta</button>
+      <p class="auth-rodape">Já tem conta? <a href="login.html">Entrar</a></p>
+    </form>
+  </section>
+  <a class="pill pill-sec auth-voltar" href="bemvindo.html" style="position:fixed;top:12px;left:12px">← Início</a>
+</main>
+<script src="../js/auth.js"></script>
+<script>
+  if (localStorage.getItem(CHAVE_SESSAO) || sessionStorage.getItem(CHAVE_SESSAO)) location.replace(PAGINA_INICIAL);
+  ligarSenha("senha", "verSenha"); ligarSenha("senha2", "verSenha2");
+
+  $("cpf").oninput = (e) => { e.target.value = mascaraCPF(e.target.value); };
+  $("tel").oninput = (e) => { e.target.value = mascaraTel(e.target.value); };
+  const NIVEIS = ["Mínimo de 8 caracteres", "Fraca", "Razoável", "Boa", "Forte"];
+  $("senha").oninput = (e) => { const n = forcaSenha(e.target.value); $("forca").dataset.n = n; $("forcaTxt").textContent = NIVEIS[n]; };
+  document.querySelectorAll("input[type=radio]").forEach(r => r.onchange = () => erro("c-" + r.name, ""));
+  ["nome", "email", "cpf", "tel", "curso", "senha", "senha2"].forEach(id => $(id).addEventListener("input", () => erro("c-" + id, "")));
+
+  $("formCadastro").onsubmit = async (e) => {
+    e.preventDefault(); aviso("");
+    const v = (id) => $(id).value.trim(), r = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
+    const email = v("email").toLowerCase(), senha = $("senha").value;
+    const dominioOk = !DOMINIO_INSTITUCIONAL || email.endsWith("@" + DOMINIO_INSTITUCIONAL);
+    const checks = [
+      erro("c-tipo", r("tipo") ? "" : "Escolha aluno ou professor"),
+      erro("c-nome", v("nome").split(/\s+/).filter(Boolean).length >= 2 ? "" : "Informe nome e sobrenome"),
+      erro("c-email", !emailValido(email) ? "Informe um e-mail válido" : !dominioOk ? `Use seu e-mail @${DOMINIO_INSTITUCIONAL}` : ""),
+      erro("c-cpf", cpfValido(v("cpf")) ? "" : "CPF inválido"),
+      erro("c-tel", [10, 11].includes(soDigitos(v("tel")).length) ? "" : "Informe DDD + número"),
+      erro("c-curso", v("curso") ? "" : "Selecione seu curso"),
+      erro("c-genero", r("genero") ? "" : "Selecione uma opção"),
+      erro("c-senha", senha.length >= 8 ? "" : "A senha precisa de pelo menos 8 caracteres"),
+      erro("c-senha2", $("senha2").value === senha ? "" : "As senhas não coincidem")
+    ];
+    if (checks.includes(false)) { document.querySelector(".campo.erro")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+
+    const contas = lerContas(), cpf = soDigitos(v("cpf"));
+    if (contas.some(c => c.email === email)) return erro("c-email", "Este e-mail já está cadastrado");
+    if (contas.some(c => c.cpf === cpf)) return erro("c-cpf", "Este CPF já está cadastrado");
+
+    const btn = $("btnCriar"); btn.disabled = true; btn.textContent = "Criando…";
+    contas.push({
+      tipo: r("tipo"), nome: v("nome"), email, cpf, telefone: soDigitos(v("tel")),
+      curso: v("curso"), genero: r("genero"), senha: await hashSenha(senha), criado: Date.now()
+    });
+    gravarContas(contas);
+    location.href = `login.html?novo=1&email=${encodeURIComponent(email)}`;
+  };
+</script>
+<script src="../js/cookies.js"></script>
+</body>
+</html>

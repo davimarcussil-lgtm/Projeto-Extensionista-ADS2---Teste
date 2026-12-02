@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+</head>
+<body class="auth-body">
+<main class="auth-main">
+  <section class="auth-card">
+    <div class="auth-faixa"></div>
+    <form class="auth-corpo" id="formLogin" novalidate>
+      <div class="auth-topo">
+        <img src="../img/logo.png" alt="">
+        <div><h1>Entrar no UniCarona</h1><p>Use seu e-mail institucional.</p></div>
+      </div>
+      <div class="alerta oculto" id="alerta" role="alert"></div>
+      <label class="campo" id="c-email"><span>E-mail institucional</span>
+        <input type="email" id="email" autocomplete="username" placeholder="nome@cci.edu.br" required>
+        <span class="msg-erro"></span></label>
+      <label class="campo" id="c-senha"><span>Senha</span>
+        <span class="senha-wrap"><input type="password" id="senha" autocomplete="current-password" required><button type="button" id="verSenha" aria-pressed="false">Mostrar</button></span>
+        <span class="msg-erro"></span></label>
+      <div class="linha-entre">
+        <label class="check"><input type="checkbox" id="lembrar" checked> Manter conectado</label>
+        <button type="button" class="link-btn" id="esqueci">Esqueci a senha</button>
+      </div>
+      <button class="pill btn-lg" type="submit" id="btnEntrar">Entrar</button>
+      <p class="auth-rodape">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+    </form>
+  </section>
+  <a class="pill pill-sec auth-voltar" href="bemvindo.html" style="position:fixed;top:12px;left:12px">← Início</a>
+</main>
+<script src="../js/auth.js"></script>
+<script>
+  if (localStorage.getItem(CHAVE_SESSAO) || sessionStorage.getItem(CHAVE_SESSAO)) location.replace(PAGINA_INICIAL);
+  ligarSenha("senha", "verSenha");
+  const params = new URLSearchParams(location.search);
+  if (params.get("novo")) { aviso("Conta criada! Entre com seu e-mail e senha.", true); if (params.get("email")) $("email").value = params.get("email"); }
+
+  $("esqueci").onclick = () => aviso("A recuperação de senha ainda não está disponível. Procure a secretaria da CCI.");
+
+  $("formLogin").onsubmit = async (e) => {
+    e.preventDefault(); aviso("");
+    const email = $("email").value.trim().toLowerCase(), senha = $("senha").value;
+    const ok1 = erro("c-email", emailValido(email) ? "" : "Informe um e-mail válido");
+    const ok2 = erro("c-senha", senha ? "" : "Informe sua senha");
+    if (!ok1 || !ok2) return;
+    const btn = $("btnEntrar"); btn.disabled = true; btn.textContent = "Entrando…";
+    const conta = lerContas().find(c => c.email === email);
+    const h = await hashSenha(senha);
+    if (!conta || conta.senha !== h) {
+      btn.disabled = false; btn.textContent = "Entrar";
+      return aviso("E-mail ou senha incorretos.");
+    }
+    iniciarSessao(conta, $("lembrar").checked);
+    location.href = PAGINA_INICIAL;
+  };
+</script>
+<script src="../js/cookies.js"></script>
+</body>
+</html>

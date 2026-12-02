@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+  <script src="../js/sessao.js"></script>
+</head>
+<body data-pagina="inicio">
+<div class="app">
+  <header class="nav" id="nav"></header>
+  <main class="centro">
+    <div class="topo-pagina">
+      <div class="abas" id="abas">
+        <button class="aba ativo" data-filtro="todas">Todas</button>
+        <button class="aba" data-filtro="oferta">Ofertas</button>
+        <button class="aba" data-filtro="pedido">Pedidos</button>
+        <button class="aba" data-filtro="minhas">Minhas</button>
+        <select class="ordem" id="ordem" aria-label="Ordenar">
+          <option value="recentes">Recentes</option><option value="proximas">Saem primeiro</option><option value="populares">Curtidas</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="compositor" id="compositor">
+      <div class="avatar" data-eu-avatar>VC</div>
+      <div class="compositor-corpo">
+        <button class="fake-input" id="abrirForm">Para onde você vai?</button>
+        <form id="formCarona" class="form-carona oculto">
+          <div class="toggle">
+            <label><input type="radio" name="tipo" value="oferta" checked><span>Ofereço carona</span></label>
+            <label><input type="radio" name="tipo" value="pedido"><span>Preciso de carona</span></label>
+          </div>
+          <div class="grid-form">
+            <label>Origem<input type="text" id="origem" placeholder="Ex.: Taguatinga" required maxlength="40"></label>
+            <label>Destino<input type="text" id="destino" value="Faculdade CCI" required maxlength="40"></label>
+            <label>Data<input type="date" id="data" required></label>
+            <label>Horário<input type="time" id="horario" required></label>
+            <label><span id="rotuloVagas">Vagas</span><input type="number" id="vagas" min="1" max="6" value="3" required></label>
+            <label>Contribuição (R$)<input type="number" id="valor" min="0" max="200" step="1" value="0"></label>
+          </div>
+          <label>Detalhes (opcional)<textarea id="obs" rows="2" maxlength="280" placeholder="Ponto de encontro, regras, retorno…"></textarea></label>
+          <div class="form-rodape">
+            <small><span id="contador">0</span>/280</small>
+            <div class="form-botoes">
+              <button type="button" class="pill pill-sec" id="cancelarForm">Cancelar</button>
+              <button type="submit" class="pill">Publicar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div id="listaPosts"></div>
+    <div class="vazio oculto" id="msgVazio">
+      <h2 id="tituloVazio">Nada por aqui</h2>
+      <p id="textoVazio"></p>
+      <button class="pill" id="vazioPublicar">Publicar uma carona</button>
+    </div>
+  </main>
+  <aside class="lateral" id="lateral"></aside>
+</div>
+<script src="../js/comum.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/cookies.js"></script>
+</body>
+</html>

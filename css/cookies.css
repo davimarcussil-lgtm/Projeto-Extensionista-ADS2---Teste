@@ -1,0 +1,51 @@
+/* UniCarona CCI — aviso de privacidade (LGPD) e cookies. Usa as variáveis de style.css */
+
+/* ===== Banner ===== */
+.lgpd-banner {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100;
+  width: calc(100% - 32px); max-width: 760px;
+  display: flex; align-items: center; gap: 18px; padding: 16px 18px;
+  background: var(--fundo); color: var(--texto);
+  border: 1px solid var(--borda); border-top: 4px solid var(--btn); border-radius: 16px;
+  box-shadow: 0 0 15px rgba(101, 119, 134, .3);
+}
+.lgpd-texto { flex: 1; min-width: 0; }
+.lgpd-texto strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+.lgpd-texto p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.lgpd-texto a, .lgpd-rodape a { color: var(--destaque); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.lgpd-acoes { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
+.lgpd-acoes .pill { text-align: center; }
+
+/* ===== Diálogo de preferências ===== */
+.lgpd-fundo { z-index: 110; }
+.lgpd-modal {
+  width: 100%; max-width: 480px; max-height: calc(100vh - 32px); overflow-y: auto;
+  background: var(--fundo); color: var(--texto); border-radius: 16px; padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.lgpd-modal h2 { font-size: 20px; }
+.lgpd-intro { color: var(--muted); font-size: 14px; }
+.lgpd-opcao { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 14px; border: 1px solid var(--borda); border-radius: 12px; }
+.lgpd-opcao strong { display: block; font-size: 15px; }
+.lgpd-opcao p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.lgpd-fixo { font-size: 12px; font-weight: 700; color: var(--verde); background: var(--verde-bg); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.lgpd-switch {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; position: relative; cursor: pointer;
+  width: 46px; height: 26px; border-radius: 999px; background: var(--borda); border: 1px solid var(--muted);
+}
+.lgpd-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: transform .15s; }
+.lgpd-switch:checked { background: var(--destaque); border-color: var(--destaque); }
+.lgpd-switch:checked::after { transform: translateX(20px); background: var(--fundo); }
+.lgpd-modal-botoes { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ===== Rodapé fixo no fim do conteúdo ===== */
+.lgpd-rodape { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 16px; padding: 20px 16px 28px; border-top: 1px solid var(--borda); font-size: 13px; color: var(--muted); }
+.lgpd-rodape .link-btn { text-decoration: underline; text-underline-offset: 2px; }
+.auth-body > .lgpd-rodape { border-top: none; padding-top: 0; }
+
+@media (max-width: 700px) {
+  .lgpd-banner { flex-direction: column; align-items: stretch; gap: 12px; }
+  body[data-pagina] .lgpd-banner { bottom: 68px; } /* acima do menu inferior */
+  .lgpd-acoes { flex-direction: row; flex-wrap: wrap; }
+  .lgpd-acoes .pill { flex: 1 1 auto; }
+}

@@ -1,0 +1,87 @@
+/* UniCarona CCI — páginas de acesso (boas-vindas, login, cadastro). Usa as variáveis de style.css */
+.auth-body { min-height: 100vh; display: flex; flex-direction: column; }
+.auth-main { flex: 1; display: grid; place-items: center; padding: 24px 16px; }
+
+/* ===== Boas-vindas ===== */
+.hero { width: 100%; max-width: 1000px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.hero-logo { display: grid; place-items: center; }
+.hero-logo img { width: min(100%, 380px); aspect-ratio: 1; border-radius: 40px; object-fit: cover; box-shadow: 0 10px 40px rgba(2,36,128,.35); }
+.hero-texto h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; margin-bottom: 12px; }
+.hero-texto h1 em { font-style: normal; background: var(--btn); color: var(--btn-texto); padding: 0 .15em; border-radius: 8px; }
+.hero-texto > p { color: var(--muted); font-size: 18px; margin-bottom: 32px; max-width: 420px; }
+.hero-acoes { display: flex; flex-direction: column; gap: 12px; max-width: 320px; }
+.hero-acoes h2 { font-size: 20px; font-weight: 800; margin: 8px 0 0; }
+.btn-lg { display: block; text-align: center; padding: 14px 20px; font-size: 16px; font-weight: 800; border-radius: 999px; }
+.btn-lg.pill { padding: 14px 20px; }
+.hero-acoes small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.hero-passos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.chip { border: 1px solid var(--borda); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* ===== Cartão de formulário ===== */
+.auth-card { width: 100%; max-width: 560px; border: 1px solid var(--borda); border-radius: 16px; background: var(--fundo); overflow: hidden; }
+.auth-faixa { height: 8px; background: var(--destaque); background: linear-gradient(135deg, #022480 55%, #0a3bc4); border-bottom: 4px solid #ffd100; height: 14px; }
+.auth-corpo { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 16px; }
+.auth-topo { display: flex; align-items: center; gap: 14px; }
+.auth-topo img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+.auth-topo h1 { font-size: 24px; font-weight: 800; line-height: 1.15; }
+.auth-topo p { color: var(--muted); font-size: 14px; }
+.auth-voltar { align-self: flex-start; margin: 12px 0 0 12px; }
+
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.campo > span:first-child, .campo > legend { font-weight: 600; }
+.campo input, .campo select { padding: 12px 14px; border: 1px solid var(--borda); border-radius: 8px; background: transparent; color: var(--texto); width: 100%; font-size: 15px; }
+.campo select option { background: var(--fundo); color: var(--texto); }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque); }
+.campo.erro input, .campo.erro select { border-color: var(--rosa); box-shadow: 0 0 0 1px var(--rosa); }
+.campo .msg-erro { color: var(--rosa); font-size: 12px; min-height: 0; display: none; }
+.campo.erro .msg-erro { display: block; }
+.campo .dica { font-size: 12px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grade .cheio { grid-column: 1 / -1; }
+
+/* Opções em pílula (reaproveita o visual do .toggle) */
+.opcoes { border: none; display: flex; gap: 8px; flex-wrap: wrap; }
+.opcoes legend { margin-bottom: 6px; padding: 0; }
+.opcoes label { cursor: pointer; position: relative; }
+.opcoes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcoes span { display: block; padding: 8px 18px; border: 1px solid var(--borda); border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.opcoes label:hover span { background: var(--hover); }
+.opcoes input:checked + span { background: var(--destaque); color: var(--fundo); border-color: var(--destaque); }
+.opcoes input:focus-visible + span { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.campo.erro .opcoes span { border-color: var(--rosa); }
+
+/* Senha */
+.senha-wrap { position: relative; }
+.senha-wrap input { padding-right: 76px; }
+.senha-wrap button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 700; color: var(--destaque); padding: 6px 10px; border-radius: 6px; }
+.senha-wrap button:hover { background: var(--hover); }
+.forca { display: flex; gap: 4px; margin-top: 4px; }
+.forca i { flex: 1; height: 4px; border-radius: 2px; background: var(--borda); }
+.forca[data-n="1"] i:nth-child(-n+1) { background: var(--rosa); }
+.forca[data-n="2"] i:nth-child(-n+2) { background: #ffa000; }
+.forca[data-n="3"] i:nth-child(-n+3) { background: var(--btn); }
+.forca[data-n="4"] i { background: var(--verde); }
+.forca-txt { font-size: 12px; min-height: 16px; }
+
+.auth-rodape { text-align: center; color: var(--muted); font-size: 14px; }
+.auth-rodape a { color: var(--destaque); font-weight: 700; }
+.auth-rodape a:hover { text-decoration: underline; }
+:root[data-tema="escuro"] .auth-rodape a { color: var(--btn); }
+.alerta { background: var(--amarelo-bg); color: var(--amarelo-txt); border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+.alerta.ok { background: var(--verde-bg); color: var(--verde); }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--destaque); }
+.linha-entre { display: flex; justify-content: space-between; align-items: center; }
+.pill.btn-lg:disabled { opacity: .6; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+  .hero-logo img { width: 170px; border-radius: 28px; }
+  .hero-texto > p { margin-left: auto; margin-right: auto; }
+  .hero-acoes { margin: 0 auto; width: 100%; }
+  .hero-passos { justify-content: center; }
+}
+@media (max-width: 560px) {
+  .grade { grid-template-columns: 1fr; }
+  .auth-corpo { padding: 20px 18px 24px; }
+}

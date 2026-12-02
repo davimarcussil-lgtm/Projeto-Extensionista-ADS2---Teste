@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bem-vindo / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+</head>
+<body class="auth-body">
+<main class="auth-main">
+  <div class="hero">
+    <div class="hero-logo"><img src="../img/logo.png" alt="UniCarona CCI"></div>
+    <div class="hero-texto">
+      <h1>Vá para a faculdade de <em>carona</em>.</h1>
+      <p>Alunos e professores da CCI dividindo trajetos, tempo e combustível.</p>
+      <div class="hero-passos">
+        <span class="chip">Ofereça vagas</span><span class="chip">Peça carona</span><span class="chip">Combine pelo chat</span>
+      </div>
+      <div class="hero-acoes">
+        <h2>Entre na carona hoje</h2>
+        <a class="pill btn-lg" href="cadastro.html">Criar conta</a>
+        <a class="pill pill-sec btn-lg" href="login.html">Entrar</a>
+        <small>Acesso exclusivo para a comunidade da Faculdade CCI.</small>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="../js/auth.js"></script>
+<script>
+  // Se já houver sessão ativa, segue direto para o site
+  if (localStorage.getItem(CHAVE_SESSAO) || sessionStorage.getItem(CHAVE_SESSAO)) location.replace(PAGINA_INICIAL);
+</script>
+<script src="../js/cookies.js"></script>
+</body>
+</html>

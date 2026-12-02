@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil / UniCarona CCI</title>
+  <link rel="icon" href="../img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/cookies.css">
+  <script src="../js/sessao.js"></script>
+</head>
+<body data-pagina="perfil">
+<div class="app">
+  <header class="nav" id="nav"></header>
+  <main class="centro">
+    <div class="topo-pagina"><div class="topo-titulo">
+      <a href="index.html" class="voltar" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></a>
+      <h1 id="tituloNome">Você</h1>
+    </div></div>
+    <div class="capa"></div>
+    <section class="perfil-info">
+      <div class="perfil-linha">
+        <div class="avatar avatar-gg" data-eu-avatar>VC</div>
+        <button class="pill pill-sec" id="editarPerfil">Editar perfil</button>
+      </div>
+      <h2 id="nomePerfil">Você</h2>
+      <p class="muted" id="cursoPerfil"></p>
+      <div class="perfil-stats">
+        <span><strong id="statPub">0</strong> publicadas</span>
+        <span><strong id="statSol">0</strong> solicitadas</span>
+        <span><strong id="statSal">0</strong> salvas</span>
+      </div>
+    </section>
+    <div class="abas" id="abas" style="border-bottom:1px solid var(--borda)">
+      <button class="aba ativo" data-filtro="minhas">Publicações</button>
+      <button class="aba" data-filtro="solicitadas">Solicitações</button>
+      <button class="aba" data-filtro="salvas">Salvas</button>
+    </div>
+    <div id="listaPosts"></div>
+    <div class="vazio oculto" id="msgVazio"><h2 id="tituloVazio"></h2><p id="textoVazio"></p><a class="pill" href="index.html#novo">Publicar uma carona</a></div>
+  </main>
+  <aside class="lateral" id="lateral"></aside>
+</div>
+<script src="../js/comum.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let filtro = "minhas";
+  const VAZIO = {
+    minhas: ["Nenhuma publicação", "Suas caronas e pedidos aparecem aqui."],
+    solicitadas: ["Nenhuma solicitação", "Vagas que você solicitar ficam listadas aqui."],
+    salvas: ["Nada salvo", "Use o ícone de marcador num post para guardar."]
+  };
+  function render() {
+    const { nome, curso } = estado.perfil, ps = estado.posts;
+    $("tituloNome").textContent = $("nomePerfil").textContent = nome;
+    $("cursoPerfil").textContent = curso;
+    $("statPub").textContent = ps.filter(p => p.minha).length;
+    $("statSol").textContent = ps.filter(p => p.solicitado).length;
+    $("statSal").textContent = ps.filter(p => p.salvo).length;
+    const campo = { minhas: "minha", solicitadas: "solicitado", salvas: "salvo" }[filtro];
+    const l = ps.filter(p => p[campo]).sort((a, b) => b.criado - a.criado);
+    $("listaPosts").innerHTML = l.map(renderPost).join("");
+    $("msgVazio").classList.toggle("oculto", l.length > 0);
+    $("tituloVazio").textContent = VAZIO[filtro][0]; $("textoVazio").textContent = VAZIO[filtro][1];
+    $("msgVazio").querySelector("a").classList.toggle("oculto", filtro !== "minhas");
+    atualizarLateral();
+  }
+  ligarPosts($("listaPosts"), render);
+  document.querySelectorAll(".aba").forEach(a => a.onclick = () => {
+    filtro = a.dataset.filtro;
+    document.querySelectorAll(".aba").forEach(x => x.classList.toggle("ativo", x === a)); render();
+  });
+  $("editarPerfil").onclick = abrirPerfil;
+  document.addEventListener("perfilAtualizado", render);
+  $("campoBusca").addEventListener("keydown", e => { if (e.key === "Enter") irParaBusca(e.target.value.trim()); });
+  render();
+});
+</script>
+<script src="../js/cookies.js"></script>
+</body>
+</html>
