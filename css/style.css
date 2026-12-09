@@ -6,7 +6,7 @@
   --rosa: #f91880; --bolha-ele: #eff3f4; --vidro: rgba(255,255,255,.85);
 }
 :root[data-tema="escuro"] {
-  --fundo: #000222; --texto: #e7e9ea; --muted: #71767b; --borda: #2f3336; --hover: rgba(231,233,234,.1);
+  --fundo: #111111; --texto: #e7e9ea; --muted: #71767b; --borda: #2f3336; --hover: rgba(231,233,234,.1);
   --painel: #16181c; --destaque: #ffd100; --verde: #00ba7c; --amarelo-txt: #ffd100; --amarelo-bg: rgba(255,209,0,.16);
   --bolha-ele: #2f3336; --vidro: rgba(0,0,0,.65);
 }
