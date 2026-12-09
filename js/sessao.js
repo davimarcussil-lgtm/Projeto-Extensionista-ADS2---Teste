@@ -9,7 +9,13 @@
   function obter() {
     let s = null;
     try { s = ler(localStorage) || ler(sessionStorage); } catch (e) {}
-    return s && s.email ? s : null;
+    if (s && s.email && /^[a-z]+(\.[a-z]+)*\d{7}@faculdadecci\.com\.br$/.test(s.email)) return s;
+    // Sessão antiga com e-mail fora do padrão: encerra
+    if (s) {
+      try { localStorage.removeItem(SESSAO); } catch (e) {}
+      try { sessionStorage.removeItem(SESSAO); } catch (e) {}
+    }
+    return null;
   }
   function sair() {
     try { localStorage.removeItem(SESSAO); } catch (e) {}

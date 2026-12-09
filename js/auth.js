@@ -2,7 +2,7 @@
 const CHAVE_ESTADO = "unicarona_v3";          // mesmo armazenamento do restante do site
 const CHAVE_CONTAS = "unicarona_contas";
 const CHAVE_SESSAO = "unicarona_sessao";
-const DOMINIO_INSTITUCIONAL = "";             // ex.: "cci.edu.br" — vazio = aceita qualquer e-mail válido
+const EMAIL_INSTITUCIONAL = /^[a-z]+(\.[a-z]+)*\d{7}@faculdadecci\.com\.br$/; // nome do usuário seguido de exatamente 7 números
 const PAGINA_INICIAL = "index.html";
 
 const $ = (id) => document.getElementById(id);
@@ -37,7 +37,8 @@ function iniciarSessao(conta, lembrar) {
 
 // ---------- Validações / máscaras ----------
 const soDigitos = (v) => v.replace(/\D/g, "");
-const emailValido = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const emailValido = (e) => EMAIL_INSTITUCIONAL.test(e);
+const MSG_EMAIL = "Use seu e-mail institucional";
 function cpfValido(cpf) {
   cpf = soDigitos(cpf);
   if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;

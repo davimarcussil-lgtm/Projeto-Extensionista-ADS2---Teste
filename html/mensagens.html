@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/cookies.css">
-  <script src="../js/sessao.js"></script>
+  <script src="../js/sessao.js?v=8"></script>
 </head>
 <body data-pagina="mensagens">
 <div class="app">
@@ -29,8 +29,11 @@
 <script src="../js/comum.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const RESP = ["Combinado! Te espero no ponto de encontro 👍", "Pode ser sim, me confirma o horário?", "Beleza! Qualquer mudança eu te aviso por aqui.", "Posso passar uns 10 minutos antes, tudo bem?", "Fechado ✅ Até lá!"];
+  const ANTIGAS = ["Combinado! Te espero no ponto de encontro 👍", "Pode ser sim, me confirma o horário?", "Beleza! Qualquer mudança eu te aviso por aqui.", "Posso passar uns 10 minutos antes, tudo bem?", "Fechado ✅ Até lá!"];
   const RAPIDAS = ["Ainda tem vaga?", "Qual o ponto de encontro?", "Posso ir com você?", "Combinado! ✅"];
+  // Remove as respostas automáticas que já ficaram salvas no navegador
+  estado.chats.forEach(c => { c.msgs = c.msgs.filter(m => m.eu || !ANTIGAS.includes(m.t)); });
+  salvar();
   let ativa = new URLSearchParams(location.search).get("com");
   if (ativa && !estado.chats.find(c => c.com === ativa)) { estado.chats.unshift({ com: ativa, msgs: [] }); salvar(); }
 
@@ -61,13 +64,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function enviar(txt) {
     txt = txt.trim(); if (!txt) return;
-    const c = chat(), com = c.com;
+    const c = chat();
     c.msgs.push({ t: txt, ts: Date.now(), eu: true }); salvar(); render();
     $("txtMsg")?.focus();
-    setTimeout(() => {
-      const alvo = estado.chats.find(x => x.com === com);
-      alvo.msgs.push({ t: RESP[Math.floor(Math.random() * RESP.length)], ts: Date.now() }); salvar(); render();
-    }, 1400);
   }
   function render() { renderLista(); renderThread(); }
   $("conversas").onclick = (e) => { const b = e.target.closest("[data-com]"); if (b) { ativa = b.dataset.com; render(); } };

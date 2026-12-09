@@ -33,7 +33,7 @@
         <input type="text" id="nome" autocomplete="name" maxlength="80" required><span class="msg-erro"></span></label>
 
       <label class="campo" id="c-email"><span>E-mail institucional</span>
-        <input type="email" id="email" autocomplete="email" placeholder="nome@cci.edu.br" required><span class="msg-erro"></span></label>
+        <input type="email" id="email" autocomplete="email" placeholder="joao1234567@faculdadecci.com.br" required><span class="msg-erro"></span></label>
 
       <div class="grade">
         <label class="campo" id="c-cpf"><span>CPF</span>
@@ -80,7 +80,7 @@
   </section>
   <a class="pill pill-sec auth-voltar" href="bemvindo.html" style="position:fixed;top:12px;left:12px">← Início</a>
 </main>
-<script src="../js/auth.js"></script>
+<script src="../js/auth.js?v=8"></script>
 <script>
   if (localStorage.getItem(CHAVE_SESSAO) || sessionStorage.getItem(CHAVE_SESSAO)) location.replace(PAGINA_INICIAL);
   ligarSenha("senha", "verSenha"); ligarSenha("senha2", "verSenha2");
@@ -96,11 +96,10 @@
     e.preventDefault(); aviso("");
     const v = (id) => $(id).value.trim(), r = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
     const email = v("email").toLowerCase(), senha = $("senha").value;
-    const dominioOk = !DOMINIO_INSTITUCIONAL || email.endsWith("@" + DOMINIO_INSTITUCIONAL);
     const checks = [
       erro("c-tipo", r("tipo") ? "" : "Escolha aluno ou professor"),
       erro("c-nome", v("nome").split(/\s+/).filter(Boolean).length >= 2 ? "" : "Informe nome e sobrenome"),
-      erro("c-email", !emailValido(email) ? "Informe um e-mail válido" : !dominioOk ? `Use seu e-mail @${DOMINIO_INSTITUCIONAL}` : ""),
+      erro("c-email", emailValido(email) ? "" : MSG_EMAIL),
       erro("c-cpf", cpfValido(v("cpf")) ? "" : "CPF inválido"),
       erro("c-tel", [10, 11].includes(soDigitos(v("tel")).length) ? "" : "Informe DDD + número"),
       erro("c-curso", v("curso") ? "" : "Selecione seu curso"),

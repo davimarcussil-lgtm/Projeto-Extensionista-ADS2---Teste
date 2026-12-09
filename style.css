@@ -10,7 +10,7 @@
   --raio: 14px; --sombra: 0 1px 3px rgba(0,0,0,.1);
 }
 :root[data-tema="escuro"] {
-  --fundo: #0b1020; --card: #131a30; --texto: #e8ecf8; --muted: #9aa5c4; --borda: #232c4a;
+  --fundo: #f0f0f0; --card: #131a30; --texto: #e8ecf8; --muted: #9aa5c4; --borda: #232c4a;
   --azul-claro: #1c2a5c; --campo: #0f1529; --destaque: var(--amarelo);
   --verde-claro: #12341f; --aviso-claro: #3a3200; --aviso-texto: #ffe066;
   --sombra: 0 1px 3px rgba(0,0,0,.5);

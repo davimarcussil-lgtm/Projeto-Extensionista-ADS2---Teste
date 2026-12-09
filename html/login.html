@@ -23,7 +23,7 @@
       </div>
       <div class="alerta oculto" id="alerta" role="alert"></div>
       <label class="campo" id="c-email"><span>E-mail institucional</span>
-        <input type="email" id="email" autocomplete="username" placeholder="nome@cci.edu.br" required>
+        <input type="email" id="email" autocomplete="username" placeholder="joao1234567@faculdadecci.com.br" required>
         <span class="msg-erro"></span></label>
       <label class="campo" id="c-senha"><span>Senha</span>
         <span class="senha-wrap"><input type="password" id="senha" autocomplete="current-password" required><button type="button" id="verSenha" aria-pressed="false">Mostrar</button></span>
@@ -38,7 +38,7 @@
   </section>
   <a class="pill pill-sec auth-voltar" href="bemvindo.html" style="position:fixed;top:12px;left:12px">← Início</a>
 </main>
-<script src="../js/auth.js"></script>
+<script src="../js/auth.js?v=8"></script>
 <script>
   if (localStorage.getItem(CHAVE_SESSAO) || sessionStorage.getItem(CHAVE_SESSAO)) location.replace(PAGINA_INICIAL);
   ligarSenha("senha", "verSenha");
@@ -50,7 +50,7 @@
   $("formLogin").onsubmit = async (e) => {
     e.preventDefault(); aviso("");
     const email = $("email").value.trim().toLowerCase(), senha = $("senha").value;
-    const ok1 = erro("c-email", emailValido(email) ? "" : "Informe um e-mail válido");
+    const ok1 = erro("c-email", emailValido(email) ? "" : MSG_EMAIL);
     const ok2 = erro("c-senha", senha ? "" : "Informe sua senha");
     if (!ok1 || !ok2) return;
     const btn = $("btnEntrar"); btn.disabled = true; btn.textContent = "Entrando…";
